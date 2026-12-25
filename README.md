@@ -7,7 +7,7 @@ library — a Qobuz music streaming API client with search, browse, authenticate
 ## Layout
 
 ```
-(src_KawusapiCC)
+(src-kobuzapi-lib)
 core/                      portable C++ library
   core/                    errors, models, JSON, signing, credentials
   api/                     signed requests, throttling, QobuzApiService
@@ -18,7 +18,7 @@ platform/android/          Android library module (com.android.library)
   kobuzapi_jni.cpp         JNI bridge (io.nava.kobuzapi.Kobuzapi)
   kobuzapi/                Java sources, manifest, assets/cacert.pem (Mozilla CA bundle for libcurl TLS)
 scripts/                   build scripts
-engine/archive_engine/     reusable native engine (git submodule of src_ArchiveEngine)
+engine/archive_engine/     reusable native engine (git submodule of src-archive-engine)
     util/  arc_util         md5, base64, filename sanitization, Result<T>
     net/   arc_net          libcurl + mbedTLS HTTP client and downloader
     tag/   arc_tag          TagLib 2 tagging facade (FLAC / MP3, cover art)
@@ -43,7 +43,7 @@ Then build the AAR with Gradle from `platform/android/` (Android SDK + NDK requi
 cd platform/android && ./gradlew :kobuzapi:assembleRelease
 ```
 
-SPLIT LAYOUT (2026-12-25): the code is in `src_KawusapiCC`, this documentation in `doc_KawusapiCC`, and the tests (desktop build of `core/` and 7 ctest tests) in `test_KawusapiCC`; keep the three side by side and clone `src_KawusapiCC` with `--recurse-submodules`.
+SPLIT LAYOUT (2026-12-25): the code is in `src-kobuzapi-lib`, this documentation in `doc-kobuzapi-lib`, and the tests (desktop build of `core/` and 7 ctest tests) in `test-kobuzapi-lib`; keep the three side by side and clone `src-kobuzapi-lib` with `--recurse-submodules`.
 
 The first native build downloads and cross-compiles mbedTLS, curl, TagLib and utfcpp via
 CMake `ExternalProject`; later builds are incremental.
