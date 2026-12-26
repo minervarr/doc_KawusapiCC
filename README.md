@@ -1,5 +1,8 @@
 # Kobuzapi++
 
+> UPDATE 2026-12-26: layout refactored. See `ESTRUCTURA.tex` (old to new paths) and `ANDROID_JNI_RECIPE.tex` (the Android glue, formerly `platform/android`). The layout and build sections below still describe the old paths: `core/` is now the repository root, `engine/archive_engine` is `third_party/src_ArchiveEngine`, `platform/android` is `test_KobuzapiLib/android_example`.
+
+
 Android native port (C++17) of the [kobuzapi](https://github.com/minervarr/kobuzapi) Rust
 library — a Qobuz music streaming API client with search, browse, authenticated downloads
 (resume + retry + cancellation) and metadata tagging.

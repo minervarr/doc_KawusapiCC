@@ -1,14 +1,16 @@
 \documentclass{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\newcommand{\code}[1]{\texttt{#1}}
 \begin{document}
-\section*{kobuzapi-lib: repository structure}
-Every project has three repositories: source (code and license only), tests and documentation.
+\section*{KobuzapiLib: repository structure (updated 2026-12-26)}
+Every project has three repositories: source (code, \code{LICENSE}, \code{ESSENCE.tex}), tests and documentation.
 \begin{itemize}
-\item \texttt{src_KobuzapiLib}: main source (portable code and the default Linux build);
-\item \texttt{test_KobuzapiLib}: tests, examples, prototypes and demonstration applications (not products);
-\item \texttt{doc_KobuzapiLib}: documentation.
-\item \texttt{src_android_KobuzapiLib}: platform repository, mounted as a git submodule of \texttt{src_KobuzapiLib} at \texttt{platform/android} (same path as before, so no build path changed).
+\item \code{src\_KobuzapiLib}: the essential library; the repository root is the library (no \code{core/} wrapper); bundles \code{third\_party/src\_ArchiveEngine} (submodule) and \code{third\_party/nlohmann};
+\item \code{test\_KobuzapiLib}: tests (7 ctest tests), build scripts (\code{scripts/}) and the Android example project (\code{android\_example/});
+\item \code{doc\_KobuzapiLib}: documentation, including \code{ANDROID\_JNI\_RECIPE.tex}, the copy-paste recipe for the Android glue.
 \end{itemize}
-To build a platform, initialise its submodule (\texttt{git submodule update --init <path>}) and build from that folder; a clone without submodules contains no code of other platforms.
+The former platform repository \code{src\_android\_KobuzapiLib} (earlier mounted at \code{platform/android}) is no longer used: the platform glue of a library is documentation. The GitHub repository is untouched and listed as a deletion candidate.
+
+Old path $\to$ new path: \code{core/CMakeLists.txt} $\to$ \code{CMakeLists.txt}; \code{core/core/} $\to$ \code{core/}; \code{core/api, metadata, download} $\to$ \code{api, metadata, download}; \code{core/third\_party/nlohmann} $\to$ \code{third\_party/nlohmann}; \code{engine/archive\_engine} $\to$ \code{third\_party/src\_ArchiveEngine}; \code{platform/android} $\to$ \code{test\_KobuzapiLib/android\_example} and the recipe; \code{scripts/} $\to$ \code{test\_KobuzapiLib/scripts/}.
 \end{document}
